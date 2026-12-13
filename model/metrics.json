@@ -1,0 +1,6 @@
+{
+  "accuracy": 0.707,
+  "roc_auc": 0.778,
+  "rows": 3000,
+  "attrition_rate": 0.455
+}

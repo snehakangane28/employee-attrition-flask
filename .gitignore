@@ -1,0 +1,10 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+.idea/
+.vscode/
+# keep the trained model out of git if you prefer; remove this line to commit it
+# model/*.joblib

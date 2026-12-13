@@ -1,0 +1,63 @@
+:root {
+  --bg: #eef2f1;
+  --ink: #17262b;
+  --muted: #5a6b70;
+  --panel: #ffffff;
+  --line: #d3dcdb;
+  --brand: #0f5c63;
+  --low: #2e7d4f;
+  --mid: #b7791f;
+  --high: #b83232;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "Instrument Sans", system-ui, sans-serif; line-height: 1.5;
+}
+.layout {
+  max-width: 1050px; margin: 0 auto; padding: 48px 20px;
+  display: grid; grid-template-columns: 1fr 1.25fr; gap: 48px; align-items: start;
+}
+h1 {
+  font-family: "Fraunces", Georgia, serif; font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1; margin: 0 0 16px;
+}
+.intro p { color: var(--muted); max-width: 44ch; }
+.meta { font-size: .85rem; }
+.form {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: 10px; padding: 28px;
+}
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+label { display: flex; flex-direction: column; gap: 6px; font-size: .9rem; font-weight: 500; }
+input, select {
+  font: inherit; padding: 10px 12px; border: 1px solid var(--line);
+  border-radius: 6px; background: #fbfdfc; color: var(--ink);
+}
+input:focus-visible, select:focus-visible, button:focus-visible {
+  outline: 3px solid #7cc2c8; outline-offset: 1px;
+}
+button {
+  margin-top: 24px; width: 100%; padding: 13px; font: inherit; font-weight: 600;
+  color: #fff; background: var(--brand); border: 0; border-radius: 6px; cursor: pointer;
+}
+button:hover { background: #0b4a50; }
+.result {
+  display: flex; gap: 18px; align-items: center; margin-top: 28px;
+  padding: 18px; border-radius: 10px; background: var(--panel);
+  border-left: 6px solid var(--low); animation: reveal .4s ease;
+}
+.result.medium { border-color: var(--mid); }
+.result.high { border-color: var(--high); }
+.result .pct { font-family: "Fraunces", serif; font-size: 2.6rem; }
+.result.low .pct { color: var(--low); }
+.result.medium .pct { color: var(--mid); }
+.result.high .pct { color: var(--high); }
+.result p { margin: 4px 0 0; font-size: .9rem; }
+.error { margin-top: 20px; color: var(--high); font-weight: 500; }
+@keyframes reveal { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .result { animation: none; } }
+@media (max-width: 800px) {
+  .layout { grid-template-columns: 1fr; gap: 28px; }
+  .grid { grid-template-columns: 1fr; }
+}

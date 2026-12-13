@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employee Attrition Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="layout">
+    <section class="intro">
+      <h1>Will this employee stay?</h1>
+      <p>Enter an employee's details to estimate their chance of leaving, so HR can step in early with the right support.</p>
+      {% if metrics %}
+      <p class="meta">Model trained on {{ metrics.rows }} records &middot; accuracy {{ metrics.accuracy }} &middot; ROC-AUC {{ metrics.roc_auc }}</p>
+      {% endif %}
+
+      {% if result %}
+      <div class="result {{ result.risk|lower }}" role="status">
+        <div class="pct">{{ (result.probability * 100)|round(1) }}%</div>
+        <div>
+          <strong>{{ result.risk }} attrition risk</strong>
+          <p>
+            {% if result.risk == "High" %}Schedule a retention conversation and review workload, pay and growth.
+            {% elif result.risk == "Medium" %}Check in on satisfaction and career path in the next quarter.
+            {% else %}No action needed. Keep up regular check-ins.{% endif %}
+          </p>
+        </div>
+      </div>
+      {% endif %}
+      {% if error %}<div class="error" role="alert">{{ error }}</div>{% endif %}
+    </section>
+
+    <form method="post" class="form">
+      <div class="grid">
+        {% for name, label, lo, hi, _ in fields %}
+        <label>{{ label }}
+          <input type="number" name="{{ name }}" min="{{ lo }}" max="{{ hi }}" value="{{ values[name] }}" required>
+        </label>
+        {% endfor %}
+        {% for name, label in ratings %}
+        <label>{{ label }} (1 low, 4 high)
+          <select name="{{ name }}">
+            {% for i in range(1, 5) %}
+            <option value="{{ i }}" {{ 'selected' if values[name]|string == i|string }}>{{ i }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        {% endfor %}
+        <label>Works overtime
+          <select name="OverTime">
+            <option value="No" {{ 'selected' if values.OverTime == 'No' }}>No</option>
+            <option value="Yes" {{ 'selected' if values.OverTime == 'Yes' }}>Yes</option>
+          </select>
+        </label>
+      </div>
+      <button type="submit">Predict attrition risk</button>
+    </form>
+  </main>
+</body>
+</html>
